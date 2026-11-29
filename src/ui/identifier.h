@@ -1,11 +1,25 @@
-#ifndef UI_IDENTIFIER_H
-#define UI_IDENTIFIER_H
+#ifndef _UI_IDENTIFIER_H
+#define _UI_IDENTIFIER_H
 
-#define UI_MAIN_WINDOW_STACK "gtk/main_window_stack.ui"
+#define ID_MAIN_WINDOW_STACK "gtk/main_window_stack.ui"
 
 #define ID_WINDOW "window"
-#define ID_STACK_VIEW_CONTAINER "stack_view_container"
-#define ID_MAIN_MENU_VIEW "main_menu_view"
+#define ID_NAVIGATION_STACK "navigation_stack"
+
+//Main menu view
+#define ID_VIEW_MAIN_MENU "view_main_menu"
+#define ID_MAIN_MENU_BUTTON_RANDOM_INITIALIZATION "main_menu_button_random_initialization"
 #define ID_MAIN_MENU_BUTTON_QUIT "main_menu_button_quit"
+
+//Random particles form view
+#define ID_RANDOM_PARTICLES_FORM_VIEW "random_particles_form_view_random_initialization"
+#define ID_RANDOM_PARTICLES_FORM_SPIN_BUTTON_SEED "random_particles_form_spin_button_seed"
+#define ID_RANDOM_PARTICLES_FORM_SCALE_MAX_POSITION "random_particles_form_scale_max_position"
+#define ID_RANDOM_PARTICLES_FORM_SCALE_MIN_POSITION "random_particles_form_scale_min_position"
+#define ID_RANDOM_PARTICLES_FORM_SCALE_MAX_VELOCITY "random_particles_form_scale_max_velocity"
+#define ID_RANDOM_PARTICLES_FORM_SCALE_MIN_VELOCITY "random_particles_form_scale_min_velocity"
+#define ID_RANDOM_PARTICLES_FORM_SCALE_MAX_MASS "random_particles_form_scale_max_mass"
+#define ID_RANDOM_PARTICLES_FORM_SCALE_MIN_MASS "random_particles_form_scale_min_mass"
+#define ID_RANDOM_PARTICLES_FORM_BUTTON_SIMULATE "random_particles_form_button_simulate"
 
 #endif

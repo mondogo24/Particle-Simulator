@@ -22,7 +22,6 @@ option(BUILD_SHARED_LIBS "Build using shared libraries" OFF)
 
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(GTK REQUIRED IMPORTED_TARGET gtk4>=4.14)
-pkg_check_modules(gmodule-export-2.0 REQUIRED IMPORTED_TARGET gmodule-export-2.0>=2.80)
 pkg_check_modules(libadwaita-1 REQUIRED IMPORTED_TARGET libadwaita-1>=1.5)
 
 # PROJECT SOURCE CODE
@@ -77,7 +76,7 @@ file(GLOB_RECURSE _CORE_PHYSIC_NOT_OPTIMIZED_PUBLIC_HEADERS
 )
 list(REMOVE_ITEM _CORE_PHYSIC_NOT_OPTIMIZED_PUBLIC_HEADERS ${_CORE_PHYSIC_OPTIMIZED_PUBLIC_HEADERS})
 add_library(_core_physic_not_optimized)
-target_sources(_core_physic_not_optimized 
+target_sources(_core_physic_not_optimized
     PRIVATE ${_CORE_PHYSIC_NOT_OPTIMIZED_SRC}
     PUBLIC FILE_SET HEADERS
         BASE_DIRS include
@@ -89,7 +88,7 @@ add_library(core_physic INTERFACE)
 target_link_libraries(core_physic INTERFACE _core_physic_optimized _core_physic_not_optimized)
 
 file(GLOB_RECURSE _UI_SRC ${CMAKE_CURRENT_SOURCE_DIR}/src/ui/*.c)
-file(GLOB_RECURSE _UI_PUBLIC_HEADERS 
+file(GLOB_RECURSE _UI_PUBLIC_HEADERS
     ${CMAKE_CURRENT_SOURCE_DIR}/src/ui/*.h
     ${CMAKE_CURRENT_SOURCE_DIR}/include/ui/*.h
 )
@@ -99,11 +98,7 @@ target_sources(ui
     PUBLIC FILE_SET HEADERS
         FILES ${_UI_PUBLIC_HEADERS}
 )
-# These compile and link options should be only for linux/unix systems
-target_link_options(ui PRIVATE -Wl,--export-dynamic)
-target_link_libraries(ui 
-    PRIVATE 
-        PkgConfig::gmodule-export-2.0 
+target_link_libraries(ui
     PUBLIC
         PkgConfig::GTK
         PkgConfig::libadwaita-1

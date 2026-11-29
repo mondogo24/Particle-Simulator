@@ -6,18 +6,17 @@
     <property name="default-width">600</property>
     <property name="default-height">400</property>
     <child>
-      <object class="GtkStack" id="stack_view_container">
+      <object class="GtkStack" id="navigation_stack">
 
       <!--Main menu view-->
         <child>
-          <object class="GtkBox" id="main_menu_view">
+          <object class="GtkBox" id="view_main_menu">
             <property name="orientation">vertical</property>
             <property name="spacing">10</property>
             <property name="halign">center</property>
             <property name="valign">center</property>
             <child>
-            <object class="GtkButton">
-                <signal name="clicked" handler="main_menu_start_random_simulation_clicked"/>
+            <object class="GtkButton" id="main_menu_button_random_initialization">
                 <property name="label">Simulación aleatoria</property>
             </object>
             </child>
@@ -29,9 +28,9 @@
           </object>
         </child>
 
-      <!--Random generation config view-->
+      <!--Random particles form view-->
         <child>
-          <object class="AdwStatusPage" id="particle_generation_view_random_initialization">
+          <object class="AdwStatusPage" id="random_particles_form_view_random_initialization">
             <property name="title">Generar particulas aleatoriamente</property>
             <child>
               <object class="GtkListBox">
@@ -45,7 +44,7 @@
                       </object>
                     </child>
                     <child>
-                      <object class="GtkSpinButton"></object>
+                      <object class="GtkSpinButton" id="random_particles_form_spin_button_seed"></object>
                     </child>
                   </object>
                 </child>
@@ -60,7 +59,7 @@
                       </object>
                     </child>
                     <child>
-                      <object class="GtkScale">
+                      <object class="GtkScale" id="random_particles_form_scale_max_position">
                         <property name="orientation">0</property>
                         <property name="width-request">130</property>
                         <property name="draw-value">true</property>
@@ -84,14 +83,14 @@
                       </object>
                     </child>
                     <child>
-                      <object class="GtkScale">
+                      <object class="GtkScale" id="random_particles_form_scale_min_position">
                         <property name="orientation">0</property>
                         <property name="width-request">130</property>
                         <property name="draw-value">true</property>
                         <property name="adjustment">
                           <object class="GtkAdjustment">
                             <property name="lower">-1e5</property>
-                            <property name="upper">0</property>
+                            <property name="upper">-1</property>
                             <property name="value">-1</property>
                           </object>
                         </property>
@@ -110,7 +109,7 @@
                       </object>
                     </child>
                     <child>
-                      <object class="GtkScale">
+                      <object class="GtkScale" id="random_particles_form_scale_max_velocity">
                         <property name="orientation">0</property>
                         <property name="width-request">130</property>
                         <property name="draw-value">true</property>
@@ -134,14 +133,14 @@
                       </object>
                     </child>
                     <child>
-                      <object class="GtkScale">
+                      <object class="GtkScale" id="random_particles_form_scale_min_velocity">
                         <property name="orientation">0</property>
                         <property name="width-request">130</property>
                         <property name="draw-value">true</property>
                         <property name="adjustment">
                           <object class="GtkAdjustment">
                             <property name="lower">-1e5</property>
-                            <property name="upper">0</property>
+                            <property name="upper">-1</property>
                             <property name="value">-1</property>
                           </object>
                         </property>
@@ -160,7 +159,7 @@
                       </object>
                     </child>
                     <child>
-                      <object class="GtkScale">
+                      <object class="GtkScale" id="random_particles_form_scale_max_mass">
                         <property name="orientation">0</property>
                         <property name="width-request">130</property>
                         <property name="draw-value">true</property>
@@ -184,7 +183,7 @@
                       </object>
                     </child>
                     <child>
-                      <object class="GtkScale">
+                      <object class="GtkScale" id="random_particles_form_scale_min_mass">
                         <property name="orientation">0</property>
                         <property name="width-request">130</property>
                         <property name="draw-value">true</property>
@@ -197,6 +196,12 @@
                         </property>
                       </object>
                     </child>
+                  </object>
+                </child>
+
+                <child>
+                  <object class="GtkButton" id="random_particles_form_button_simulate">
+                    <property name="label">¡Simular!</property>
                   </object>
                 </child>
               </object>

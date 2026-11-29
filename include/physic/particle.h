@@ -1,6 +1,5 @@
 #ifndef _PHYSIC_PARTICLE_H
 #define _PHYSIC_PARTICLE_H
-
 #include <stddef.h>
 
 #include "util/vector2.h"

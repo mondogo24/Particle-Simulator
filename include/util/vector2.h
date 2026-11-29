@@ -1,6 +1,5 @@
 #ifndef _UTIL_VECTOR2_H
 #define _UTIL_VECTOR2_H
-
 #include <stddef.h>
 #include <math.h>
 

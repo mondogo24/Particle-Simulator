@@ -1,10 +1,23 @@
 #ifndef _PHYSIC_SIMULATION_H
 #define _PHYSIC_SIMULATION_H
-
 #include <stddef.h>
+
 #include "physic/particle.h"
 #include "util/vector2.h"
 
+/*
+Struct that contains contrains for how random initialized particles
+should be initialized.
+
+Fields:
+    seed: The seed used in random operations.
+    max_position: The exclusive maximun position which particles can have for every axis.
+    min_position: The inclusive minimun position which particles can have for every axis.
+    max_velocity: The exclusive maximun velocity which particles can have for every axis.
+    min_velocity: The inclusive minimun velocity which particles can have for every axis.
+    max_mass: The exclusive maximun mass which particles can have for every axis.
+    min_mass: The inclusive minimun mass which particles can have for every axis.
+*/
 struct random_init_specification {
     unsigned int seed;
     struct vector2 max_position;//exclusive
@@ -14,6 +27,19 @@ struct random_init_specification {
     double max_mass;
     double min_mass;
 };
+
+/*
+Initializate all fields in struct random_init_specification.
+*/
+void simulation_radom_init_specification_init(
+    unsigned int seed,
+    struct vector2 max_position,
+    struct vector2 min_position,
+    struct vector2 max_velocity,
+    struct vector2 min_velocity,
+    double max_mass,
+    double min_mass
+);
 
 /*
 Randomly initialize a particle array based on some specifications.
