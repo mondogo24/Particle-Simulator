@@ -1,68 +1,83 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- Created with Cambalache 1.2.0 -->
 <interface>
+  <!-- interface-name main_window_stack.ui -->
   <requires lib="gtk" version="4.0"/>
+  <requires lib="libadwaita" version="1.0"/>
   <object class="GtkWindow" id="window">
+    <property name="default-height">600</property>
+    <property name="default-width">800</property>
     <property name="title">Particle Simulator</property>
-    <property name="default-width">600</property>
-    <property name="default-height">400</property>
     <child>
       <object class="GtkStack" id="navigation_stack">
-
-      <!--Main menu view-->
         <child>
           <object class="GtkBox" id="view_main_menu">
+            <property name="halign">center</property>
             <property name="orientation">vertical</property>
             <property name="spacing">10</property>
-            <property name="halign">center</property>
             <property name="valign">center</property>
             <child>
-            <object class="GtkButton" id="main_menu_button_random_initialization">
+              <object class="GtkButton" id="main_menu_button_random_initialization">
                 <property name="label">Simulación aleatoria</property>
-            </object>
+              </object>
             </child>
             <child>
-            <object class="GtkButton" id="main_menu_button_quit">
+              <object class="GtkButton" id="main_menu_button_quit">
                 <property name="label">Salir</property>
-            </object>
+              </object>
             </child>
           </object>
         </child>
-
-      <!--Random particles form view-->
         <child>
           <object class="AdwStatusPage" id="random_particles_form_view_random_initialization">
             <property name="title">Generar particulas aleatoriamente</property>
             <child>
               <object class="GtkListBox">
-                <!--SEED-->
+                <property name="focus-on-click">False</property>
+                <property name="margin-end">100</property>
+                <property name="margin-start">100</property>
+                <property name="show-separators">True</property>
                 <child>
                   <object class="GtkBox">
+                    <property name="focus-on-click">False</property>
+                    <property name="focusable">True</property>
                     <property name="orientation">vertical</property>
                     <child>
                       <object class="GtkLabel">
+                        <property name="can-focus">False</property>
+                        <property name="can-target">False</property>
+                        <property name="focus-on-click">False</property>
                         <property name="label">Semilla</property>
                       </object>
                     </child>
                     <child>
-                      <object class="GtkSpinButton" id="random_particles_form_spin_button_seed"></object>
+                      <object class="GtkSpinButton" id="random_particles_form_spin_button_seed">
+                        <property name="adjustment">
+                          <object class="GtkAdjustment">
+                            <property name="step-increment">50.0</property>
+                            <property name="upper">2147483647.0</property>
+                          </object>
+                        </property>
+                        <property name="focusable">True</property>
+                        <property name="numeric">True</property>
+                      </object>
                     </child>
                   </object>
                 </child>
-
-                <!--POSITIONS-->
                 <child>
                   <object class="GtkBox">
+                    <property name="can-focus">False</property>
+                    <property name="focus-on-click">False</property>
                     <property name="orientation">vertical</property>
                     <child>
                       <object class="GtkLabel">
+                        <property name="can-focus">False</property>
+                        <property name="focus-on-click">False</property>
                         <property name="label">Posición máxima (exclusiva)</property>
                       </object>
                     </child>
                     <child>
                       <object class="GtkScale" id="random_particles_form_scale_max_position">
-                        <property name="orientation">0</property>
-                        <property name="width-request">130</property>
-                        <property name="draw-value">true</property>
                         <property name="adjustment">
                           <object class="GtkAdjustment">
                             <property name="lower">0</property>
@@ -70,23 +85,27 @@
                             <property name="value">0</property>
                           </object>
                         </property>
+                        <property name="draw-value">true</property>
+                        <property name="orientation">horizontal</property>
+                        <property name="width-request">130</property>
                       </object>
                     </child>
                   </object>
                 </child>
                 <child>
                   <object class="GtkBox">
+                    <property name="can-focus">False</property>
+                    <property name="focus-on-click">False</property>
                     <property name="orientation">vertical</property>
                     <child>
                       <object class="GtkLabel">
+                        <property name="can-focus">False</property>
+                        <property name="can-target">False</property>
                         <property name="label">Posición mínima (inclusiva)</property>
                       </object>
                     </child>
                     <child>
                       <object class="GtkScale" id="random_particles_form_scale_min_position">
-                        <property name="orientation">0</property>
-                        <property name="width-request">130</property>
-                        <property name="draw-value">true</property>
                         <property name="adjustment">
                           <object class="GtkAdjustment">
                             <property name="lower">-1e5</property>
@@ -94,25 +113,28 @@
                             <property name="value">-1</property>
                           </object>
                         </property>
+                        <property name="draw-value">true</property>
+                        <property name="orientation">horizontal</property>
+                        <property name="width-request">130</property>
                       </object>
                     </child>
                   </object>
                 </child>
-
-                <!--VELOCITIES-->
                 <child>
                   <object class="GtkBox">
+                    <property name="can-focus">False</property>
+                    <property name="focus-on-click">False</property>
                     <property name="orientation">vertical</property>
                     <child>
                       <object class="GtkLabel">
+                        <property name="can-focus">False</property>
+                        <property name="can-target">False</property>
+                        <property name="focus-on-click">False</property>
                         <property name="label">Velocidad máxima (exclusiva)</property>
                       </object>
                     </child>
                     <child>
                       <object class="GtkScale" id="random_particles_form_scale_max_velocity">
-                        <property name="orientation">0</property>
-                        <property name="width-request">130</property>
-                        <property name="draw-value">true</property>
                         <property name="adjustment">
                           <object class="GtkAdjustment">
                             <property name="lower">0</property>
@@ -120,23 +142,28 @@
                             <property name="value">0</property>
                           </object>
                         </property>
+                        <property name="draw-value">true</property>
+                        <property name="orientation">horizontal</property>
+                        <property name="width-request">130</property>
                       </object>
                     </child>
                   </object>
                 </child>
                 <child>
                   <object class="GtkBox">
+                    <property name="can-focus">False</property>
+                    <property name="focus-on-click">False</property>
                     <property name="orientation">vertical</property>
                     <child>
                       <object class="GtkLabel">
+                        <property name="can-focus">False</property>
+                        <property name="can-target">False</property>
+                        <property name="focus-on-click">False</property>
                         <property name="label">Velocidad mínima (inclusiva)</property>
                       </object>
                     </child>
                     <child>
                       <object class="GtkScale" id="random_particles_form_scale_min_velocity">
-                        <property name="orientation">0</property>
-                        <property name="width-request">130</property>
-                        <property name="draw-value">true</property>
                         <property name="adjustment">
                           <object class="GtkAdjustment">
                             <property name="lower">-1e5</property>
@@ -144,25 +171,28 @@
                             <property name="value">-1</property>
                           </object>
                         </property>
+                        <property name="draw-value">true</property>
+                        <property name="orientation">horizontal</property>
+                        <property name="width-request">130</property>
                       </object>
                     </child>
                   </object>
                 </child>
-
-                <!--MASSES-->
                 <child>
                   <object class="GtkBox">
+                    <property name="can-focus">False</property>
+                    <property name="focus-on-click">False</property>
                     <property name="orientation">vertical</property>
                     <child>
                       <object class="GtkLabel">
+                        <property name="can-focus">False</property>
+                        <property name="can-target">False</property>
+                        <property name="focus-on-click">False</property>
                         <property name="label">Masa máxima (exclusiva)</property>
                       </object>
                     </child>
                     <child>
                       <object class="GtkScale" id="random_particles_form_scale_max_mass">
-                        <property name="orientation">0</property>
-                        <property name="width-request">130</property>
-                        <property name="draw-value">true</property>
                         <property name="adjustment">
                           <object class="GtkAdjustment">
                             <property name="lower">0</property>
@@ -170,23 +200,28 @@
                             <property name="value">0</property>
                           </object>
                         </property>
+                        <property name="draw-value">true</property>
+                        <property name="orientation">horizontal</property>
+                        <property name="width-request">130</property>
                       </object>
                     </child>
                   </object>
                 </child>
                 <child>
                   <object class="GtkBox">
+                    <property name="can-focus">False</property>
+                    <property name="focus-on-click">False</property>
                     <property name="orientation">vertical</property>
                     <child>
                       <object class="GtkLabel">
+                        <property name="can-focus">False</property>
+                        <property name="can-target">False</property>
+                        <property name="focus-on-click">False</property>
                         <property name="label">Masa mínima (inclusiva)</property>
                       </object>
                     </child>
                     <child>
                       <object class="GtkScale" id="random_particles_form_scale_min_mass">
-                        <property name="orientation">0</property>
-                        <property name="width-request">130</property>
-                        <property name="draw-value">true</property>
                         <property name="adjustment">
                           <object class="GtkAdjustment">
                             <property name="lower">-1e5</property>
@@ -194,13 +229,16 @@
                             <property name="value">-1</property>
                           </object>
                         </property>
+                        <property name="draw-value">true</property>
+                        <property name="orientation">horizontal</property>
+                        <property name="width-request">130</property>
                       </object>
                     </child>
                   </object>
                 </child>
-
                 <child>
                   <object class="GtkButton" id="random_particles_form_button_simulate">
+                    <property name="focus-on-click">False</property>
                     <property name="label">¡Simular!</property>
                   </object>
                 </child>
@@ -208,8 +246,6 @@
             </child>
           </object>
         </child>
-      
-      <!--Particle drawing view-->
       </object>
     </child>
   </object>
