@@ -13,6 +13,10 @@ There are a few features that this program is aiming to have
 - Quantum mechanincs (Maybe)
 
 # DEPENDENCIES
-## UBUNTU/DEBIAN
-- GTK 4: libgtk-4-dev
-- Adw 1: libadwaita-1-dev
+You can install the needed libraries for the program manually or using the install script: './libs/install.py'.
+If your OS is not supported, you can always install the libraries manually.
+
+|        | url                                                                     | ubuntu (apt)       |
+|--------|-------------------------------------------------------------------------|--------------------|
+|GTK 4   | https://www.gtk.org/docs/installations/                                 | libgtk-4-dev       |
+|Adw 1   | https://gnome.pages.gitlab.gnome.org/libadwaita/doc/1-latest/index.html | libadwaita-1-dev   |
